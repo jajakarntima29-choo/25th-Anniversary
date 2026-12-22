@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บูธถ่ายรูปเกมหน้าเหมือนมีม</title>
+<meta name="claude:search" content="หน้าบูธสำหรับทีมงาน ใส่รหัสแขก ถ่ายรูปคิดคะแนนโครงหน้าคล้ายมีมด้วยกล้องมาตรฐานเดียวกัน เลือกพื้นหลัง และส่งรูปเข้าคิวพิมพ์">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<p class="demo" id="demo" hidden>โหมดทดลอง ใช้รหัสจากหน้าแขกในเบราว์เซอร์นี้ <a href="index.html">เปิดหน้าแขก</a> <a href="admin.html">เปิดหน้าผู้ดูแล</a></p>
+<div class="wrap booth">
+<form id="login" class="sheet" hidden><h2>ตั้งค่าเครื่องบูธ</h2>
+  <label><span class="lab">รหัสสถานี</span><input type="password" id="key" autocomplete="off"><span class="sub">ดูได้ในแผ่นงาน "ตั้งค่า" รหัสนี้ดูอันดับไม่ได้</span></label>
+  <label><span class="lab">เครื่องที่</span><select id="station"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+  <p class="err" id="loginErr" role="alert"></p><button class="go">เปิดกล้องและเริ่มใช้</button></form>
+<main id="app" hidden>
+  <div class="left-col"><div class="play" id="play"><div class="pic"><video id="cam" class="flip" playsinline muted></video><svg class="oval" viewBox="0 0 300 400" aria-hidden="true"><ellipse cx="150" cy="188" rx="74" ry="100"/></svg><div class="count" id="count"></div><div class="hint" id="hint"></div></div></div>
+    <img id="card" class="card" alt="แถบรูปของแขก" hidden></div>
+  <div class="right-col">
+    <div class="bar-top"><b id="where"></b><span id="pend" role="status"></span></div>
+    <section id="ask"><h2 id="askT">พิมพ์รหัสของแขก</h2><form id="find"><input type="text" id="code" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="รหัสของแขก" placeholder="000"><button class="go">เรียก</button></form><div class="acts"><button id="redo" hidden>ถ่ายรูปใหม่ โดยไม่เปลี่ยนคะแนน</button></div></section>
+    <section id="play1" hidden><h2 id="who"></h2><div class="pic meme" id="meme"></div><label id="nBox"><span class="lab">จำนวนรูป</span><select id="n"></select></label><p class="gold">ยืนคนเดียว ถอดหมวกและแว่น หน้าตรง ทำหน้าปกติ ไม่ต้องทำหน้าตามมีม</p><div class="acts row"><button class="go" id="start">ถ่ายรูป</button><button id="cancel">ยกเลิก</button></div></section>
+    <section id="result" hidden><h2 id="got"></h2><div class="num big" id="gotN"></div><p id="like" class="gold"></p><div id="after"><div class="slots" id="slots"></div><h3 id="bgT"></h3><div class="bgs" id="bgs"></div>
+      <div class="acts"><button class="go" id="done">ส่งพิมพ์ แล้วเรียกคนถัดไป</button><button id="retake">ถ่ายรูปที่ 2 เป็นต้นไปใหม่</button></div>
+      <details class="qr"><summary>แขกไม่ได้เปิดหน้าของตัวเองไว้</summary><p>สแกนเพื่อดูสถานะและบันทึกรูป PNG</p><div id="qr"></div></details></div>
+      <div class="acts" id="finalActs" hidden><button class="go" id="again">ถ่ายครั้งต่อไป</button><button id="done2">คนถัดไป</button></div></section>
+    <p class="msg" id="msg" role="status"></p>
+    <details class="set"><summary>ตั้งค่าเครื่องนี้</summary><label><span class="lab">กล้อง</span><select id="device"></select></label><label><span class="lab">ถ่ายได้สูงสุดต่อคน (ลดเมื่อคิวยาว)</span><select id="cap"><option value="4">4 รูป</option><option value="3">3 รูป</option><option value="2">2 รูป</option><option value="1">1 รูป</option></select></label><label class="ck2"><input type="checkbox" id="final"> รอบตัดสิน (ใช้เครื่องเดียวกันทุกคน)</label><button id="logout" type="button">เปลี่ยนรหัสสถานี</button></details>
+  </div>
+</main></div>
+<script src="js/config.js"></script><script src="js/logo.js"></script><script src="js/memes.js"></script><script src="js/engine.js"></script><script src="vendor/qrcode.js"></script><script src="js/booth.js"></script>
+</body></html>

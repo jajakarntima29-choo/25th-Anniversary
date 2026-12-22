@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ผู้ดูแลเกมหน้าเหมือนมีม</title>
+<meta name="claude:search" content="หน้าผู้ดูแลเกมหน้าเหมือนมีม ดูอันดับ พิมพ์รูป ดูผู้ลงทะเบียน ประกาศผล และตั้งค่ามีม">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<p class="demo" id="demo" hidden>โหมดทดลอง แสดงเฉพาะข้อมูลที่เล่นในเบราว์เซอร์นี้ <a href="index.html">เปิดหน้าแขก</a> <a href="booth.html">เปิดหน้าบูธ</a></p>
+<div class="wrap admin">
+<header class="top"><img id="logo" alt="โลโก้ BME"><div><h1>หน้าผู้ดูแล</h1><p id="event"></p></div></header>
+<form id="login" class="sheet" style="max-width:480px" hidden><h2>ใส่รหัสผู้ดูแล</h2><p class="sub">รหัสอยู่ในแผ่นงาน "ตั้งค่า" ของ Google Sheet เครื่องนี้จะจำรหัสไว้ อย่าเปิดหน้านี้ในเครื่องของคนอื่น</p><input type="password" id="key" aria-label="รหัสผู้ดูแล" autocomplete="off"><p class="err" id="loginErr" role="alert"></p><button class="go">เข้าสู่ระบบ</button></form>
+<main id="app" hidden>
+<nav id="nav"><button data-v="rank">อันดับ</button><button data-v="print">พิมพ์และรับรูป</button><button data-v="people">ผู้ลงทะเบียน</button><button data-v="win">ประกาศผล</button><button data-v="meme">ตั้งค่ามีม</button><button data-v="link">QR และบูธ</button></nav>
+<p class="msg" id="msg" role="status"></p>
+<section id="rank"><div class="stats" id="stats"></div><div class="tools"><button id="refresh">โหลดใหม่</button><button id="toggle"></button><button id="logout">ออกจากระบบในเครื่องนี้</button></div><div class="cols" id="boards"></div></section>
+<section id="print" hidden>
+  <div class="stats" id="qStats"></div>
+  <div class="steps">
+    <div class="sheet"><h3>1. พิมพ์</h3><p class="sub" id="nextInfo"></p><label><span class="lab">จำนวนต่อรอบ</span><select id="batch"><option value="10">10 คน (5 แผ่น)</option><option value="20" selected>20 คน (10 แผ่น)</option><option value="40">40 คน (20 แผ่น)</option></select></label><button class="go" id="doPrint">พิมพ์ชุดถัดไป</button></div>
+    <div class="sheet"><h3>2. ตัดเสร็จแล้ว</h3><p class="sub">กดหลังตัดและเรียงแถบแล้ว ระบบจะแจ้งให้แขกมารับ</p><div class="codes" id="cutting"></div><button class="go" id="ready">พร้อมรับและแจ้งแขก</button><button id="undo">พิมพ์ไม่ออก คืนเข้าคิว</button></div>
+    <div class="sheet"><h3>3. แขกมารับ</h3><form id="take"><input type="text" id="takeCode" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="รหัสรับรูป" placeholder="รหัสรับรูป"><button class="go">รับแล้ว</button></form><p class="sub" id="takeMsg" role="status"></p><button id="board">เปิดจอเรียกคิว</button></div>
+  </div>
+  <div class="sheet scroll"><h3>รูปที่ยังไม่มารับ</h3><table><thead><tr><th>รหัส<th>ชื่อ<th>รุ่น<th>LINE ID<th>แจ้งเตือน</tr></thead><tbody id="left"></tbody></table></div>
+  <details><summary>ดูรูปในคิวทั้งหมด หรือพิมพ์ซ้ำบางคน</summary><div class="tools"><button id="reprint" disabled>พิมพ์ซ้ำที่เลือก</button><a id="folder" style="color:var(--g)" target="_blank" rel="noopener" hidden>เปิดโฟลเดอร์รูปทั้งหมดใน Drive</a></div><div class="queue" id="queue"></div></details>
+</section>
+<section id="people" hidden><div class="tools"><input type="text" id="find" placeholder="ค้นชื่อ รุ่น หรือสายรหัส" aria-label="ค้นหา"><button id="csv">ดาวน์โหลด CSV</button></div><div class="sheet scroll"><table><thead><tr><th>เวลา<th>ชื่อ<th>ชื่อเล่น<th>รุ่น<th>สาย<th>พี่รหัส<th>น้องรหัส<th>สายรหัสที่จำได้<th>LINE ID<th>คะแนน<th>รหัส<th>รูป</tr></thead><tbody id="tb"></tbody></table></div></section>
+<section id="win" hidden><h2>ผู้ชนะที่หน้าเหมือนมีมที่สุด</h2><div class="tools"><button class="go" id="reveal">เปิดผลทีละคน</button><button id="hide">ปิดผลใหม่</button><button id="sheetMc">พิมพ์ใบผลให้พิธีกร</button><button id="copyMc">คัดลอกผล</button></div><p id="winNote" class="gold"></p><div class="wins" id="wins"></div></section>
+<section id="meme" hidden><p>แขกสายชายเห็นมีมชาย สายหญิงเห็นมีมหญิง ตั้งให้เสร็จก่อนเปิดงาน เพราะเปลี่ยนระหว่างแข่งแล้วคะแนนเทียบกันไม่ได้</p><div class="cols" id="memes" style="margin-top:12px"></div></section>
+<section id="link" hidden><div class="cols"><div class="sheet qr"><h2>สแกนเพื่อลงทะเบียน</h2><div id="qr"></div><p id="url" style="overflow-wrap:anywhere"></p></div>
+  <div class="sheet"><h2>ตั้งค่าโน้ตบุ๊กที่บูธ</h2><p>เปิดลิงก์นี้ในโน้ตบุ๊กทุกเครื่องที่ใช้ถ่าย แล้วใส่รหัสสถานี</p><p id="boothUrl" style="overflow-wrap:anywhere"></p><p>รหัสสถานี <b id="stationKey"></b></p><p class="sub">รหัสสถานีส่งคะแนนได้ แต่ดูอันดับไม่ได้ อย่าใส่รหัสผู้ดูแลในเครื่องที่บูธ</p><h3>ลงทะเบียนให้คนที่ไม่มีมือถือ</h3><p id="deskUrl" style="overflow-wrap:anywhere"></p><h3>LINE</h3><p id="lineState"></p></div></div></section>
+</main></div>
+<input type="file" id="file" accept="image/*" hidden><div id="calls" hidden><button id="closeCalls">ปิดจอ</button><h1>รูปเสร็จแล้ว มารับได้เลย</h1><div id="callCodes"></div></div><div id="paper"></div>
+<script src="js/config.js"></script><script src="js/logo.js"></script><script src="js/memes.js"></script><script src="js/engine.js"></script><script src="vendor/qrcode.js"></script><script src="js/admin.js"></script>
+</body></html>

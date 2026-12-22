@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ลงทะเบียนและหาคนหน้าเหมือนมีม</title>
+<meta name="claude:search" content="หน้าลงทะเบียนงานเลี้ยงศิษย์เก่า กรอกชื่อ รุ่น และสายรหัส เลือกจำนวนรูปและพื้นหลัง รับรหัสไปถ่ายรูปที่บูธ ดูว่าโครงหน้าคล้ายมีมแค่ไหน แล้วบันทึกรูป Event registration and meme look-alike contest.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<p class="demo" id="demo" hidden>โหมดทดลอง ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น ยังไม่ส่งเข้าระบบกลาง <a href="booth.html">เปิดหน้าบูธ</a> <a href="admin.html">เปิดหน้าผู้ดูแล</a></p>
+<div class="wrap">
+<header class="top"><img id="logo" alt="โลโก้ BME"><div><h1>ใครหน้าเหมือนมีมที่สุด</h1><p id="event"></p></div></header>
+<main>
+<form id="form" class="sheet" novalidate>
+  <h2>ลงทะเบียนเข้างาน</h2>
+  <div class="two"><label><span class="lab">ชื่อ</span><input type="text" id="first" maxlength="60" autocomplete="given-name"></label><label><span class="lab">นามสกุล</span><input type="text" id="last" maxlength="60" autocomplete="family-name"></label></div>
+  <div class="two"><label><span class="lab">ชื่อเล่น</span><input type="text" id="nick" maxlength="40" autocomplete="nickname"></label><label><span class="lab">BME รุ่น</span><select id="gen"></select></label></div>
+  <fieldset><legend class="lab">แข่งในสาย</legend><div class="seg big"><label><input type="radio" name="g" value="m">ชาย</label><label><input type="radio" name="g" value="f">หญิง</label></div></fieldset>
+  <fieldset class="who" data-who="senior"><legend class="lab">พี่รหัสคือใคร</legend><input type="text" id="senior" maxlength="80" aria-label="ชื่อพี่รหัส" placeholder="ชื่อหรือชื่อเล่น"><div class="seg"><label><input type="checkbox" value="จำไม่ได้">จำไม่ได้</label><label><input type="checkbox" value="ไม่มี">ไม่มี</label></div></fieldset>
+  <fieldset class="who" data-who="junior"><legend class="lab">น้องรหัสคือใคร</legend><input type="text" id="junior" maxlength="80" aria-label="ชื่อน้องรหัส" placeholder="ชื่อหรือชื่อเล่น"><div class="seg"><label><input type="checkbox" value="จำไม่ได้">จำไม่ได้</label><label><input type="checkbox" value="ไม่มี">ไม่มี</label></div></fieldset>
+  <fieldset><legend class="lab">จำใครในสายรหัสได้บ้าง</legend><p class="sub">แตะรุ่นที่จำได้ แล้วกรอกชื่อเล่น ข้ามได้ถ้าจำไม่ได้</p><div class="seg gens" id="gens" style="margin-top:8px"></div><div class="line" id="line"></div></fieldset>
+  <label><span class="lab">LINE ID (ไม่บังคับ)</span><input type="text" id="lineId" maxlength="60" autocomplete="off" autocapitalize="off"><span class="sub">ใช้ติดต่อให้มารับรูปเท่านั้น</span></label>
+  <label class="agree"><input type="checkbox" id="agree"><span id="privacy"></span></label>
+  <p class="err" id="err" role="alert"></p>
+  <button class="go">ลงทะเบียน</button>
+</form>
+
+<section id="wait" class="done" hidden>
+  <h2 id="hello"></h2><p>รหัสของคุณ</p><strong class="code"></strong>
+  <div class="sheet left"><h3>1. เลือกแบบแถบรูประหว่างรอคิว</h3>
+    <fieldset><legend class="lab">อยากได้กี่รูปในแถบเดียว</legend><div class="seg big" id="layout"></div></fieldset>
+    <p class="sub">รูปแรกถ่ายคนเดียวและคิดคะแนน รูปที่เหลือถ่ายคนเดียวหรือชวนเพื่อนมาถ่ายด้วยก็ได้ ถ้าคิวยาว ทีมงานอาจขอลดจำนวนรูป</p>
+    <div class="slots" id="slots"></div><h3 id="bgT"></h3><div class="bgs" id="bgs"></div><p class="sub">พื้นหลังไม่มีผลต่อคะแนน</p><p class="sub" id="saved" role="status"></p></div>
+  <div class="sheet left"><h3>2. ไปที่บูธ แล้วบอกรหัสนี้</h3><p>แค่ยืนหน้าตรงและทำหน้าปกติ ระบบจะดูว่าโครงหน้าของคุณคล้ายมีมนี้แค่ไหน ไม่ต้องทำหน้าตามมีม ถ่ายรูปคิดคะแนนได้คนละ 1 ครั้ง</p><div class="pic meme" id="meme"></div></div>
+  <div class="sheet qr" id="deskQr" hidden><p>สแกนด้วยมือถือ เพื่อดูสถานะและบันทึกรูป</p><div id="qr"></div></div>
+  <div class="acts"><button class="go" id="check">ถ่ายที่บูธแล้ว</button><a class="btn line-btn" hidden target="_blank" rel="noopener">รับแจ้งเตือนทาง LINE</a><button id="next" hidden>ลงทะเบียนคนถัดไป</button></div><p class="msg" id="msgWait" role="status"></p>
+</section>
+
+<section id="done" class="done" hidden>
+  <h2 id="state"></h2><p>รหัสรับรูปของคุณ</p><strong class="code"></strong><p id="stateMore"></p>
+  <div class="acts"><button class="go" id="save">บันทึกรูปเป็น PNG</button><a class="btn line-btn" hidden target="_blank" rel="noopener">รับแจ้งเตือนทาง LINE</a><button id="recheck">เช็กสถานะอีกครั้ง</button></div><p class="msg" id="msgDone" role="status"></p>
+  <img id="card2" class="card" alt="แถบรูปของคุณ">
+</section>
+</main></div>
+<script src="js/config.js"></script><script src="js/logo.js"></script><script src="js/memes.js"></script><script src="js/engine.js"></script><script src="js/guest.js"></script>
+</body></html>
